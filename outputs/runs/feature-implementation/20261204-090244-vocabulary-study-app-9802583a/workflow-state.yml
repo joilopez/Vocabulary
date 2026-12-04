@@ -1,0 +1,175 @@
+workflow: feature-implementation
+feature: vocabulary-study-app
+started: "2026-12-04T09:02:44Z"
+status: failed
+trace_id: 9802583a-d115-4331-b0f9-41e7f9501b88
+current_station: pr-validation
+stations:
+  - id: constitution
+    status: passed
+    started: "2026-12-04T09:02:49Z"
+    completed: "2026-12-04T09:04:28Z"
+    gate: pass
+  - id: brownfield-context
+    status: skipped
+    started: "2026-12-04T09:08:15Z"
+    completed: "2026-12-04T09:08:15Z"
+    gate: —
+  - id: requirements-validation
+    status: passed
+    started: "2026-12-04T09:09:21Z"
+    completed: "2026-12-04T09:10:54Z"
+    gate: pass
+  - id: specification
+    status: passed
+    started: "2026-12-04T10:18:02Z"
+    completed: "2026-12-04T10:20:17Z"
+    gate: pass
+  - id: clarification
+    status: passed
+    started: "2026-12-04T10:21:12Z"
+    completed: "2026-12-04T10:34:08Z"
+    gate: pass
+  - id: architecture-review
+    status: passed
+    started: "2026-12-04T10:34:55Z"
+    completed: "2026-12-04T10:36:33Z"
+    gate: pass
+  - id: plan
+    status: passed
+    started: "2026-12-04T10:38:29Z"
+    completed: "2026-12-04T10:46:05Z"
+    gate: pass
+  - id: tasks
+    status: passed
+    started: "2026-12-04T10:46:53Z"
+    completed: "2026-12-04T10:49:31Z"
+    gate: pass
+  - id: implementation
+    status: passed
+    started: "2026-12-04T11:08:25Z"
+    completed: "2026-12-04T11:18:05Z"
+    gate: pass
+  - id: quality-validation
+    status: passed
+    started: "2026-12-04T11:19:25Z"
+    completed: "2026-12-04T11:51:15Z"
+    gate: pass
+  - id: quality-validation/lint-analysis
+    status: passed
+    started: "2026-12-04T11:19:25Z"
+    completed: "2026-12-04T11:22:56Z"
+    gate: pass
+    parent: quality-validation
+  - id: quality-validation/static-analysis
+    status: passed
+    started: "2026-12-04T11:23:52Z"
+    completed: "2026-12-04T11:25:49Z"
+    gate: pass
+    parent: quality-validation
+  - id: quality-validation/security-sast
+    status: passed
+    started: "2026-12-04T11:26:37Z"
+    completed: "2026-12-04T11:27:52Z"
+    gate: pass
+    parent: quality-validation
+  - id: quality-validation/dependency-audit
+    status: passed
+    started: "2026-12-04T11:29:09Z"
+    completed: "2026-12-04T11:31:10Z"
+    gate: pass
+    parent: quality-validation
+  - id: quality-validation/coverage
+    status: passed
+    started: "2026-12-04T11:39:59Z"
+    completed: "2026-12-04T11:47:03Z"
+    gate: pass
+    parent: quality-validation
+  - id: quality-validation/security-dast
+    status: skipped
+    started: "2026-12-04T11:47:30Z"
+    completed: "2026-12-04T11:49:36Z"
+    gate: —
+    parent: quality-validation
+  - id: quality-validation/quality-report
+    status: passed
+    started: "2026-12-04T11:50:01Z"
+    completed: "2026-12-04T11:51:15Z"
+    gate: pass
+    parent: quality-validation
+  - id: pr-validation
+    status: failed
+    started: "2026-12-04T11:51:45Z"
+    completed: "2026-12-04T11:56:11Z"
+    gate: fail
+  - id: pr-validation/validate-pr-auto
+    status: failed
+    started: "2026-12-04T11:51:45Z"
+    completed: "2026-12-04T11:53:06Z"
+    gate: fail
+    parent: pr-validation
+  - id: pr-validation/validate-yaml-workflows
+    status: failed
+    started: "2026-12-04T11:53:12Z"
+    completed: "2026-12-04T11:56:11Z"
+    gate: fail
+    parent: pr-validation
+  - id: pr-validation/validate-test-gaps
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a0-intake
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a1-policy-validation
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a2-security-static
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a3-prompt-injection
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a4-red-team
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a5-sandbox-simulation
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a6-policy-gate
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: pr-validation/a7-update
+    status: pending
+    started: —
+    completed: —
+    gate: —
+    parent: pr-validation
+  - id: quality-gate
+    status: pending
+    started: —
+    completed: —
+    gate: —

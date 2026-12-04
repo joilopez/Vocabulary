@@ -1,0 +1,85 @@
+{
+	"name": "Docker CLI Dev Container",
+	"image": "registry-innersource.soprasteria.com/ssg-ia/ai.backbone/ongoing_experimentations/backbone-ai-extension:stable",
+	"runArgs": [
+		"--env-file", 
+		"${localWorkspaceFolder}/.devcontainer/.env",
+		"--cap-drop=ALL",
+		// ---- Filesystem hardening (DC-020, DC-021, DC-024)
+		"--read-only",
+		"--tmpfs",
+		"/tmp:rw,noexec,nosuid,nodev,size=1g",
+		"--tmpfs",
+		"/run:rw,noexec,nosuid,nodev,size=64m",
+		// ---- Resource controls (DC-050..DC-053)
+		"--pids-limit=256",
+		"--cpus=2",
+		"--memory=4g",
+		"--memory-swap=4g",
+		"--ulimit",
+		"nofile=8192:8192",
+		// ---- Mandatory sandboxing baseline where supported (DC-041)
+		"--security-opt",
+		"apparmor=docker-default"
+		// Optional (DC-040): if you ship a seccomp profile inside the repo:
+		// ,"--security-opt","seccomp=/workspace/.devcontainer/seccomp.json"		
+	],
+	"forwardPorts": [],
+	"features": {
+			// "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+			// "moby": true,
+			// "installDockerBuildx": true,
+			// "dockerDashComposeVersion": "v2"
+		//}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+			],
+			"settings": {
+				"files.eol": "\n"
+			}
+		}
+	},
+	"settings": {
+        "workbench.colorTheme": "Sopra Steria Light" 
+    },
+	"initializeCommand": "bash ${localWorkspaceFolder}/.devcontainer/auth-check.sh --env-file ${localWorkspaceFolder}/.devcontainer/.env",
+	"onCreateCommand": "rm -f .devcontainer/.env",
+	// "postStartCommand": "mkdir -p ~/.docker && echo '{\"credsStore\":\"\"}' > ~/.docker/config.json &&  echo \"${GITLAB_TOKEN}\" | docker login --username \"${GITLAB_USER}\" --password-stdin registry-innersource.soprasteria.com",
+	"mounts": [
+		"type=volume,source=devcontainer-home-main,target=/home/vscode",
+		"type=volume,source=devcontainer-cache-main,target=/var/cache/apk",
+		"type=volume,source=devcontainer-tmp-main,target=/var/tmp",		
+	    // "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+	],
+	"remoteUser": "vscode",
+	"containerUser": "vscode",
+	// Copilot / OpenTelemetry export. The two fixed toggles are non-secret literals;
+	// the endpoint and the bearer-token header are read from the host environment
+	// (${localEnv:...}) so no secret is committed here or shipped in the devcontainer
+	// zip. The AI.Backbone Windows installer sets those two host machine env vars.
+	"remoteEnv": {
+		"COPILOT_OTEL_ENABLED": "true",
+		"OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT": "false",
+		"OTEL_EXPORTER_OTLP_ENDPOINT": "${localEnv:OTEL_EXPORTER_OTLP_ENDPOINT}",
+		"OTEL_EXPORTER_OTLP_HEADERS": "${localEnv:OTEL_EXPORTER_OTLP_HEADERS}"
+	},
+  // ---- Workspace mount minimization (DC-022, DC-025)
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",	
+  // ---- Drop privileges & harden runtime (DC-012, DC-013, DC-014)
+  "capAdd": [],
+  "securityOpt": [
+    "no-new-privileges:true"
+  ],
+  // ---- Proxy-based egress control (Option A supporting DC-030/DC-032)
+  "containerEnv": {
+    "HOME": "/home/vscode",
+    //"XDG_CACHE_HOME": "/home/vscode/.cache",
+    // Proxy for GitHub access through corporate allowlist
+    // "HTTP_PROXY": "http://proxy.internal:3128",
+    // "HTTPS_PROXY": "http://proxy.internal:3128",
+    //"NO_PROXY": "localhost,127.0.0.1,.internal"
+  }  
+}

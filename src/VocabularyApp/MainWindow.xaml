@@ -1,0 +1,65 @@
+<!--
+This file has been created (totally or partially) with the assistance of artificial intelligence tools.
+All content has been generated under the direct supervision of a named individual,
+and under the AI.Backbone Orchestrator Compliance framework
+-->
+<Window x:Class="VocabularyApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Estudio de vocabulario" Height="620" Width="900">
+  <Grid Margin="16">
+    <TabControl x:Name="Tabs">
+      <TabItem Header="Listas y vocabulario" AutomationProperties.Name="Listas y vocabulario">
+        <StackPanel>
+          <TextBlock Text="Nueva lista" FontSize="18" Margin="0,0,0,8"/>
+          <StackPanel Orientation="Horizontal">
+            <Label Content="Nombre:" Target="{Binding ElementName=NewListName}"/>
+            <TextBox x:Name="NewListName" Width="220" AutomationProperties.Name="Nombre de la nueva lista"/>
+            <Label Content="Idioma:"/>
+            <ComboBox x:Name="LanguageChoice" Width="150" AutomationProperties.Name="Idioma objetivo">
+              <ComboBoxItem Content="Inglés"/>
+              <ComboBoxItem Content="Francés"/>
+            </ComboBox>
+            <Button Content="Crear lista" Margin="8,0" Click="CreateList_Click" AutomationProperties.Name="Crear lista"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Label Content="Lista activa:"/>
+            <ComboBox x:Name="ActiveList" Width="220" SelectionChanged="ActiveList_SelectionChanged"/>
+            <Button x:Name="FinishEntryButton" Content="Terminar" Margin="8,0" Click="FinishEntry_Click" IsEnabled="False"/>
+          </StackPanel>
+          <GroupBox Header="Añadir palabra" Margin="0,12,0,0">
+            <StackPanel Margin="8">
+              <Label Content="Palabra en español:" Target="{Binding ElementName=SpanishWord}"/>
+              <TextBox x:Name="SpanishWord" AutomationProperties.Name="Palabra en español"/>
+              <Label x:Name="TranslationLabel" Content="Traducción:"/>
+              <TextBox x:Name="TranslationWord" AutomationProperties.Name="Traducción"/>
+              <TextBlock x:Name="EntryError" Foreground="DarkRed" TextWrapping="Wrap"/>
+              <Button Content="Guardar pareja" Click="SavePair_Click" HorizontalAlignment="Left" Margin="0,8"/>
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="Cuestionario" AutomationProperties.Name="Cuestionario">
+        <StackPanel>
+          <TextBlock x:Name="QuizProgress" FontSize="16"/>
+          <TextBlock x:Name="QuizPrompt" FontSize="22" Margin="0,16"/>
+          <Label Content="Respuesta:" Target="{Binding ElementName=AnswerBox}"/>
+          <TextBox x:Name="AnswerBox" AutomationProperties.Name="Respuesta"/>
+          <TextBlock x:Name="QuizError" Foreground="DarkRed"/>
+          <Button Content="Responder" Click="Answer_Click" Margin="0,8" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </TabItem>
+      <TabItem Header="Resultados" AutomationProperties.Name="Resultados">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Button Content="Actualizar" Click="RefreshResults_Click"/>
+            <Button Content="Eliminar resultado seleccionado" Margin="8,0" Click="DeleteResult_Click"/>
+            <Button Content="Restablecer todo el historial" Click="ResetResults_Click"/>
+          </StackPanel>
+          <ListBox x:Name="ResultList" Margin="0,8" SelectionChanged="ResultList_SelectionChanged"/>
+          <TextBlock x:Name="ResultDetails" TextWrapping="Wrap"/>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</Window>

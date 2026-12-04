@@ -1,0 +1,31 @@
+{
+  "projectName": "Vocabulary test",
+  "projectType": "greenfield",
+  "sdlcPhases": [
+    "analysis",
+    "planning",
+    "solutioning",
+    "implementation",
+    "testing",
+    "deployment"
+  ],
+  "sdlcDepth": "full",
+  "technicalStack": {
+    "frontend": [
+      "angular"
+    ],
+    "backend": [
+      "java"
+    ]
+  },
+  "cloudProviders": [
+    "none"
+  ],
+  "integrations": [
+    "other"
+  ],
+  "needsSecurityAuditing": false,
+  "needsBrandCompliance": false,
+  "needsDocumentGeneration": true,
+  "needsAccessibility": false
+}

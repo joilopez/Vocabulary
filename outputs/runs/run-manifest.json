@@ -1,0 +1,11 @@
+[
+  {
+    "trace_id": "9802583a-d115-4331-b0f9-41e7f9501b88",
+    "workflow": "feature-implementation",
+    "feature": "vocabulary-study-app",
+    "run_dir": "outputs/runs/feature-implementation/20261204-090244-vocabulary-study-app-9802583a",
+    "started": "2026-12-04T09:02:44Z",
+    "status": "failed",
+    "completed": "2026-12-04T11:56:11Z"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "status": "fail",
+  "summary": [
+    "Mode: unavailable",
+    "No usable PR diff was supplied and the workspace is not a Git repository.",
+    "Changed files inspected: 0",
+    "Blocking issues: 1",
+    "Warnings: 0"
+  ],
+  "blocking_issues": [
+    "Validation could not run because there is no usable unstaged/staged PR diff and C:\\Vocabulary is not a Git working tree."
+  ],
+  "warnings": [],
+  "fix_suggestions": [
+    {
+      "file": "repository",
+      "issue": "missing_diff_context",
+      "proposed_fix": "Supply the PR diff inline or run this station from a Git workspace with a usable staged or unstaged diff."
+    }
+  ],
+  "metadata": {
+    "mode": "unavailable",
+    "changed_files_count": 0,
+    "fix_suggestions_count": 1,
+    "trace_id": "9802583a-d115-4331-b0f9-41e7f9501b88"
+  },
+  "checked_files": []
+}
